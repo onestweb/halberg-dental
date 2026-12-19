@@ -31,17 +31,17 @@ import { TREATMENTS } from "@/lib/content";
 const TITLE = "The treatments we offer";
 const TEXT = "General dentistry for adults and children. Every treatment begins with a consultation.";
 const PHOTO: Record<string, string> = {
-  "check-up": "/photos/dentist-patient-light.jpg",
-  assessment: "/photos/face-shield-exam.jpg",
-  cleaning: "/photos/hygienist-explaining.jpg",
-  gums: "/photos/smile-photo.jpg",
-  fillings: "/photos/dentist-loupes.jpg",
-  crowns: "/photos/two-dentists-scan.jpg",
-  whitening: "/photos/smile-photo.jpg",
-  extractions: "/photos/patient-chair-view.jpg",
-  "root-canal": "/photos/microscope-treatment.jpg",
+  "check-up": "/photos/lamp.jpg",
+  assessment: "/photos/window.jpg",
+  cleaning: "/photos/xray-pair.jpg",
+  gums: "/photos/focus.jpg",
+  fillings: "/photos/precise.jpg",
+  crowns: "/photos/xray-screen.jpg",
+  whitening: "/photos/lamp.jpg",
+  extractions: "/photos/shield.jpg",
+  "root-canal": "/photos/gloves.jpg",
   dentures: "/photos/clip-1.jpg",
-  children: "/photos/braces-closeup.jpg",
+  children: "/photos/shield.jpg",
 };
 
 /* ==================================================================
@@ -61,7 +61,7 @@ export default function Services() {
           <ul className="mt-10">
             {TREATMENTS.map((t) => (
               <li key={t.id}>
-                <Link href={`/treatments#${t.id}`} onPointerEnter={() => setOn(t.id)} onFocus={() => setOn(t.id)} className="group flex items-baseline gap-3 py-3">
+                <Link href={`/cards#${t.id}`} onPointerEnter={() => setOn(t.id)} onFocus={() => setOn(t.id)} className="group flex items-baseline gap-3 py-3">
                   <span className={`f-head text-[clamp(1.35rem,2.2vw,1.85rem)] leading-tight transition-colors duration-300 ${on === t.id ? "text-brand" : ""}`}>{t.name}</span>
                   <span aria-hidden="true" className="min-w-6 flex-1 translate-y-[-0.2em] border-b-2 border-dotted border-foreground/20" />
                   <span className="shrink-0 text-[15px] font-medium text-[#8a6d33] tnum">{t.time}</span>
@@ -70,7 +70,7 @@ export default function Services() {
             ))}
           </ul>
           <div className="mt-10">
-            <Button href="/treatments">Read about each treatment</Button>
+            <Button href="/cards">Read about each treatment</Button>
           </div>
         </div>
 

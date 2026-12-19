@@ -1,7 +1,7 @@
 /* ==================================================================
    CONTENT (treatments, questions and visit steps)
    ------------------------------------------------------------------
-   Shared by the home page, the treatments page, the contact page and
+   Shared by the home page, the treatments page, the Appointments page and
    the assistant, so a treatment or an answer only changes here.
 
    TO CONFIRM: the practice has not published its treatment list.
@@ -52,7 +52,7 @@ export const VISIT_STEPS = [
 ];
 
 export const HOME_FAQ = [
-  { q: "How do I book an appointment?", a: "Call the practice on " + SITE.phone.display + ", send a request on the contact page, or message us on WhatsApp." },
+  { q: "How do I book an appointment?", a: "Call the practice on " + SITE.phone.display + ", send a request on the Appointments page, or message us on WhatsApp." },
   { q: "Where is the practice?", a: `${SITE.addressLine}. ${SITE.landmark}.` },
   { q: "What are your hours?", a: HOURS_LINE + " Closed on public holidays." },
   { q: "Which treatments do you offer?", a: "Check-ups, cleaning, fillings, extractions, root canals, crowns and bridges, dentures, whitening and children's dentistry. See the treatments page for each one." },
@@ -75,4 +75,13 @@ export const CONTACT_FAQ = [
   { q: "What are the hours?", a: HOURS_LINE },
   { q: "How can I reschedule?", a: "Call the practice or send a WhatsApp message, and we'll move you to another time." },
   { q: "What if I can't make it?", a: "Please let us know as early as you can, so we can give your time to someone else who needs it." },
+];
+
+/** Getting to Suite G22. TO CONFIRM with the practice and the hospital. */
+export const G22_FAQ = [
+  { q: "Where do I park?", a: "In the Mediclinic Welkom parking off Meulen Street, then walk in at the main entrance." }, // CONFIRM
+  { q: "Do I sign in at hospital reception?", a: "No. Come straight to Suite G22; Melanie checks you in at our own front desk." }, // CONFIRM
+  { q: "Are there stairs?", a: "No. The practice is on the ground floor, a short walk from the main entrance." }, // CONFIRM
+  { q: "I'm already a patient in the hospital. Can I come down?", a: "Call us first, and we'll arrange a time that fits around your ward." }, // CONFIRM
+  { q: "What if I get lost?", a: `Call ${"057 352 2410"} and Melanie will talk you in.` },
 ];

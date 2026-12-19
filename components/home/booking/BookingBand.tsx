@@ -23,7 +23,7 @@ type Props = { title?: string; text?: string; photo?: { src: string; alt: string
 
 const STEPS = ["#e8e5da", "#b39250", "#2c6650", "#23533f"];
 
-export default function BookingBand({ title = "We'll see you in Suite G22.", text = "Call Melanie at the front desk, send a WhatsApp, or request a time on the contact page." }: Props) {
+export default function BookingBand({ title = "We'll see you in Suite G22.", text = "Call Melanie at the front desk, send a WhatsApp, or request a time on the Appointments page." }: Props) {
   const ref = useRef<HTMLElement | null>(null);
 
   useGsap(ref, (root) => {

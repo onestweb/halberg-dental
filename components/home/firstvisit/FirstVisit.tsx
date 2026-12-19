@@ -30,7 +30,7 @@ import { VISIT_STEPS } from "@/lib/content";
    1. CONTENT
    ================================================================== */
 const TITLE = "Your first visit";
-const PHOTOS = ["/photos/patient-chair-view.jpg", "/photos/hygienist-explaining.jpg", "/photos/two-dentists-scan.jpg", "/photos/dentist-patient-light.jpg"];
+const PHOTOS = ["/photos/shield.jpg", "/photos/xray-pair.jpg", "/photos/xray-screen.jpg", "/photos/lamp.jpg"];
 
 /* ==================================================================
    2. SECTION
@@ -49,7 +49,7 @@ export default function FirstVisit() {
         <h2 id="visit-h" className="text-[clamp(2.4rem,4.8vw,4.4rem)] font-normal tracking-[-0.025em]">
           {TITLE}
         </h2>
-        <Button href="/contact">Book your first visit</Button>
+        <Button href="/appointments">Book your first visit</Button>
       </div>
 
       <div className="relative mt-10 h-[min(84svh,46rem)] min-h-[32rem] overflow-hidden bg-brand text-[#fafaf7]">

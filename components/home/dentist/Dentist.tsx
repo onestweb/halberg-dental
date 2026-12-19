@@ -35,7 +35,7 @@ const PEOPLE = [
   { name: SITE.dentist.name, role: SITE.dentist.title, text: "General dentistry for adults and children, with every step explained and every cost given before we start." }, // CONFIRM
   { name: "Melanie", role: "Front desk", text: "Books your visits, checks your medical aid and makes sure you find Suite G22. Patients mention her by name." }, // CONFIRM role
 ];
-const ROOM = { src: "/photos/surgery-room-team.jpg", alt: "The treatment room in Suite G22", pos: "45% 50%" };
+const ROOM = { src: "/photos/window.jpg", alt: "The treatment room in Suite G22", pos: "45% 50%" };
 
 /* ==================================================================
    2. SECTION

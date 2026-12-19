@@ -29,9 +29,9 @@ import { gsap, ScrollTrigger, useGsap } from "@/components/ui/motion/motion";
    ================================================================== */
 const TITLE = "Why patients stay with Halberg";
 const REASONS = [
-  { title: "Patients stay for years", text: "Some have been coming for nearly two decades. That says more than any promise.", bg: "/photos/hygienist-explaining.jpg", print: "/photos/clip-1.jpg" },
-  { title: "Inside the hospital", text: "Easy parking, a familiar building, and the hospital's specialists close by when you need a referral.", bg: "/photos/surgery-room-team.jpg", print: "/photos/two-dentists-scan.jpg" },
-  { title: "A careful, steady hand", text: "Every treatment explained, every cost given before we begin.", bg: "/photos/dentist-loupes.jpg", print: "/photos/microscope-treatment.jpg" },
+  { title: "Patients stay for years", text: "Some have been coming for nearly two decades. That says more than any promise.", bg: "/photos/xray-pair.jpg", print: "/photos/clip-1.jpg" },
+  { title: "Inside the hospital", text: "Easy parking, a familiar building, and the hospital's specialists close by when you need a referral.", bg: "/photos/window.jpg", print: "/photos/xray-screen.jpg" },
+  { title: "A careful, steady hand", text: "Every treatment explained, every cost given before we begin.", bg: "/photos/precise.jpg", print: "/photos/gloves.jpg" },
 ];
 const DESKTOP = "(min-width: 1024px) and (min-height: 680px)";
 
