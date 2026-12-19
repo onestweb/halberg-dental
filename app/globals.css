@@ -1,0 +1,85 @@
+@import "tailwindcss";
+
+/* Halberg Dental. Brand source: the H-tooth in a brass ring. Forest (#23533F) becomes --brand, brass (#B39250) --accent, bone (#FAFAF7) the page. Measured, plaque-like, square corners. */
+:root {
+  --on-dark: #d6bd84; /* the light accent used on dark grounds */
+  --brand: #23533f;
+  --accent: #b39250;
+  --brand-hover: #1b4232;
+  --brand-light: #e7eee9;
+  --accent-hover: #9c7d40;
+  --accent-light: #f3ecdd;
+  --background: #fafaf7;
+  --foreground: #18231e;
+  --surface: #f1efe7;
+  --surface-hover: #e8e5da;
+  --white: #ffffff;
+  --muted: #566159;
+  --border: #e2ded1;
+  --border-strong: #cbc5b2;
+  --header-background: #1a3d2f;
+  --header-foreground: #fafaf7;
+  --focus-ring: #23533f;
+  --shape-control: 0px;
+  --shape-card: 2px;
+  --shape-media: 2px;
+  --container: 74rem;
+  --gutter: clamp(1.25rem, 5vw, 4rem);
+  --motion-ease: cubic-bezier(0.25, 1, 0.5, 1);
+  --hero-shade: color-mix(in oklch, #1a3d2f 55%, transparent);
+  --wa-bg: #23533f;
+  --wa-fg: #fafaf7;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-brand: var(--brand);
+  --color-brand-hover: var(--brand-hover);
+  --color-brand-light: var(--brand-light);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-light: var(--accent-light);
+  --color-white: var(--white);
+  --color-surface: var(--surface);
+  --color-surface-hover: var(--surface-hover);
+  --color-muted: var(--muted);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-header-background: var(--header-background);
+  --color-header-foreground: var(--header-foreground);
+  --color-focus-ring: var(--focus-ring);
+  --radius-control: var(--shape-control);
+  --radius-card: var(--shape-card);
+  --radius-media: var(--shape-media);
+  --ease-site: var(--motion-ease);
+  --font-sans: var(--font-body-face);
+  --font-head: var(--font-heading-face);
+  --font-body: var(--font-body-face);
+}
+
+@layer base {
+  html { font-family: var(--font-body-face), sans-serif; scroll-behavior: auto; }
+  body { background: var(--background); color: var(--foreground); font-size: 17px; line-height: 1.6; }
+  h1, h2, h3, h4 { font-family: var(--font-heading-face), sans-serif; font-weight: 600; letter-spacing: -0.02em; line-height: 1.05; text-wrap: balance; }
+  :focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 3px; border-radius: 6px; }
+  ::selection { background: var(--accent); color: var(--foreground); }
+  input, select, textarea { font-size: 16px; }
+}
+
+@layer utilities {
+  .f-head { font-family: var(--font-heading-face), sans-serif; }
+  .f-body { font-family: var(--font-body-face), sans-serif; }
+  .wrap { margin-inline: auto; max-width: var(--container); padding-inline: var(--gutter); }
+  .tnum { font-variant-numeric: tabular-nums; }
+}
+
+/* WhatsApp / assistant launcher breathing, off under reduced motion */
+@keyframes wa-breathe { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.05); } }
+.wa-breathe { animation: wa-breathe 3.2s var(--motion-ease) infinite; }
+/* chat typing dots: a soft fade while an answer is coming, never a bounce */
+@keyframes typing { 0%, 100% { opacity: 0.35; } 50% { opacity: 1; } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+}
