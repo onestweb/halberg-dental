@@ -88,3 +88,7 @@
 @keyframes ask-in { from { opacity: 0; transform: translateY(14px); } }
 /* the card index: the next card comes forward with a short flip */
 @keyframes card-in { from { opacity: 0; transform: perspective(900px) rotateX(-14deg) translateY(18px); } }
+
+/* One vertical rhythm for every content section on this site: change it here, never per section. */
+:root { --section-y: clamp(5rem,10vw,8rem); }
+@utility py-section { padding-block: var(--section-y); }

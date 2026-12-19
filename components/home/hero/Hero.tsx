@@ -31,7 +31,7 @@ import { SITE } from "@/components/ui/site";
 /* ==================================================================
    1. CONTENT
    ================================================================== */
-const LINES = ["Steady hands,", "inside Mediclinic Welkom."];
+const LINES = ["Steady hands,", "at Mediclinic."];
 const PLATE = "Suite G22 · Ground floor · Meulen Street";
 const VIDEO = { src: "/video/hero.mp4", poster: "/video/hero-poster.jpg", label: "A dentist caring for an older patient" };
 

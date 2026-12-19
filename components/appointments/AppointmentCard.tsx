@@ -66,7 +66,7 @@ export default function AppointmentCard() {
   const lab = "grid gap-1 text-[14px] font-semibold text-muted";
 
   return (
-    <section id="contact" aria-labelledby="card-h" className="py-[clamp(5rem,10vw,8rem)]">
+    <section id="contact" aria-labelledby="card-h" className="py-section">
       <span id="book" className="block scroll-mt-28" />
       <div className="wrap">
         <h2 id="card-h" className="max-w-2xl text-[clamp(2.2rem,4.4vw,3.8rem)] font-medium leading-[1.05] tracking-[-0.02em]">

@@ -29,7 +29,7 @@ import { gsap, ScrollTrigger, useGsap } from "@/components/ui/motion/motion";
 /* ==================================================================
    1. CONTENT
    ================================================================== */
-const TITLE = "A dental practice inside the hospital";
+const TITLE = "Inside Mediclinic";
 const BODY = [
   "Halberg Dental is a general practice in Suite G22 on the ground floor of Mediclinic Welkom. Patients have come to us for years; one review mentions nearly twenty years in the same chair.", // CONFIRM
   "Melanie at the front desk will book you in, check your medical aid and point you the right way. Parking is at the hospital.", // CONFIRM
@@ -66,7 +66,7 @@ export default function Practice() {
   });
 
   return (
-    <section ref={ref} id="practice" aria-labelledby="practice-h" className="py-[clamp(6rem,12vw,10rem)]">
+    <section ref={ref} id="practice" aria-labelledby="practice-h" className="py-section">
       <div className="wrap grid gap-14 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
         <div>
           <h2 id="practice-h" data-up className="text-[clamp(2.4rem,4.8vw,4.4rem)] font-normal leading-[1.03] tracking-[-0.025em]">

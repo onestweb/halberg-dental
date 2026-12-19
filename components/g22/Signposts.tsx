@@ -50,7 +50,7 @@ export default function Signposts() {
   });
 
   return (
-    <section ref={ref} id="signs" aria-labelledby="signs-h" className="py-[clamp(5rem,10vw,8rem)]">
+    <section ref={ref} id="signs" aria-labelledby="signs-h" className="py-section">
       <div className="wrap">
         <h2 id="signs-h" className="max-w-2xl text-[clamp(2.2rem,4.4vw,3.8rem)] font-medium leading-[1.05] tracking-[-0.02em]">
           Follow the signs to the door

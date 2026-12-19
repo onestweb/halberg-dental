@@ -29,7 +29,7 @@ export default function HoursPlaque() {
   });
 
   return (
-    <section ref={ref} id="find-us" aria-labelledby="hours-h" className="bg-surface py-[clamp(5rem,10vw,8rem)]">
+    <section ref={ref} id="find-us" aria-labelledby="hours-h" className="bg-surface py-section">
       <div className="wrap grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
         <div data-plaque className="relative self-start rounded-[3px] bg-accent p-8 text-header-background sm:p-12">
           {["left-3 top-3", "right-3 top-3", "left-3 bottom-3", "right-3 bottom-3"].map((p) => (

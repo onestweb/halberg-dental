@@ -38,7 +38,7 @@ export default function BookingBand({ title = "We'll see you in Suite G22.", tex
       {STEPS.slice(0, 3).map((c, i) => (
         <div key={c} data-step aria-hidden="true" className="h-[clamp(2.5rem,5vw,4.5rem)]" style={{ background: c, width: `${100 - (2 - i) * 14}%`, marginLeft: i % 2 ? "auto" : undefined }} />
       ))}
-      <div data-step data-last className="bg-brand py-[clamp(4rem,9vw,7rem)] text-center text-[#fafaf7]">
+      <div data-step data-last className="bg-brand py-section text-center text-[#fafaf7]">
         <div className="wrap">
           <h2 id="book-now-h" data-up className="mx-auto max-w-[16ch] text-[clamp(2.6rem,6vw,5.6rem)] font-normal leading-[1.02] tracking-[-0.025em]">
             {title}

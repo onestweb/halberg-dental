@@ -44,7 +44,7 @@ export default function FirstVisit() {
   });
 
   return (
-    <section ref={ref} id="first-visit" aria-labelledby="visit-h" className="py-[clamp(5rem,10vw,8rem)]">
+    <section ref={ref} id="first-visit" aria-labelledby="visit-h" className="py-section">
       <div className="wrap flex flex-wrap items-end justify-between gap-6">
         <h2 id="visit-h" className="text-[clamp(2.4rem,4.8vw,4.4rem)] font-normal tracking-[-0.025em]">
           {TITLE}

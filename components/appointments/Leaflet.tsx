@@ -17,7 +17,7 @@ type Props = { id: string; title: string; items: { q: string; a: string }[] };
 
 export default function Leaflet({ id, title, items }: Props) {
   return (
-    <Reveal id={id} labelledBy={`${id}-h`} className="py-[clamp(5rem,10vw,8rem)]">
+    <Reveal id={id} labelledBy={`${id}-h`} className="py-section">
       <div className="wrap">
         <div className="rounded-[3px] bg-[#fbf8f0] p-8 sm:p-14">
           <h2 id={`${id}-h`} className="text-[clamp(2rem,4vw,3.4rem)] font-medium leading-[1.05] tracking-[-0.02em]">

@@ -51,7 +51,7 @@ export default function Services() {
   const [on, setOn] = useState(TREATMENTS[0].id);
 
   return (
-    <section id="services" aria-labelledby="services-h" className="bg-surface py-[clamp(5rem,11vw,9rem)]">
+    <section id="services" aria-labelledby="services-h" className="bg-surface py-section">
       <div className="wrap grid gap-14 lg:grid-cols-[1.2fr_0.8fr] lg:gap-20">
         <div>
           <h2 id="services-h" className="text-[clamp(2.4rem,4.8vw,4.4rem)] font-normal tracking-[-0.025em]">

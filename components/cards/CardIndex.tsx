@@ -75,7 +75,7 @@ export default function CardIndex() {
   const behind = cards.filter((_, i) => i !== c).slice(0, 3);
 
   return (
-    <section id="cards" aria-labelledby="cards-h" className="py-[clamp(5rem,10vw,8rem)]">
+    <section id="cards" aria-labelledby="cards-h" className="py-section">
       <div className="wrap">
         <h2 id="cards-h" className="max-w-2xl text-[clamp(2.2rem,4.4vw,3.8rem)] font-medium leading-[1.05] tracking-[-0.02em]">
           The card index

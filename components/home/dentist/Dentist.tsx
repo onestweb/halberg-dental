@@ -53,7 +53,7 @@ export default function Dentist() {
   });
 
   return (
-    <section ref={ref} id="dentist" aria-labelledby="dentist-h" className="py-[clamp(5rem,11vw,9rem)]">
+    <section ref={ref} id="dentist" aria-labelledby="dentist-h" className="py-section">
       <div className="wrap">
         <h2 id="dentist-h" className="text-center text-[16px] font-semibold tracking-[0.04em] text-[#8a6d33]">
           {TITLE}

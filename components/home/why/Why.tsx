@@ -66,7 +66,7 @@ export default function Why() {
 
   if (!pinned)
     return (
-      <section ref={ref} id="why" aria-labelledby="why-h" className="bg-brand py-[clamp(5rem,11vw,8rem)] text-[#fafaf7]">
+      <section ref={ref} id="why" aria-labelledby="why-h" className="bg-brand py-section text-[#fafaf7]">
         <div data-stage className="wrap">
           <h2 id="why-h" className="text-[clamp(2.2rem,7vw,3.4rem)] font-normal tracking-[-0.02em]">
             {TITLE}
