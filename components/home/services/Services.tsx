@@ -14,6 +14,10 @@
    Client references: Lazman Studio "Services: The Ledger", kopp
    services "Paris by Emily" (an image that follows the list).
 
+   Above the list, a row of group tabs with a green pill that slides
+   to the chosen one (after Framer "Floating Pill Nav"); the list
+   narrows to that group (after "Filterable Gallery").
+
    Sections in this file:
      1. CONTENT
      2. SECTION
@@ -21,9 +25,9 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Button from "@/components/buttons/Button";
-import { TREATMENTS } from "@/lib/content";
+import { GROUPS, TREATMENTS } from "@/lib/content";
 
 /* ==================================================================
    1. CONTENT
@@ -49,6 +53,22 @@ const PHOTO: Record<string, string> = {
    ================================================================== */
 export default function Services() {
   const [on, setOn] = useState(TREATMENTS[0].id);
+  const [group, setGroup] = useState<string>("all");
+  const tabs = useRef<HTMLDivElement | null>(null);
+  const [pill, setPill] = useState({ left: 0, width: 0, top: 6 });
+  const list = TREATMENTS.filter((t) => group === "all" || t.group === group);
+
+  // The pill slides under the chosen tab
+  useEffect(() => {
+    const b = tabs.current?.querySelector<HTMLElement>(`[data-tab="${group}"]`);
+    if (b) setPill({ left: b.offsetLeft, width: b.offsetWidth, top: b.offsetTop });
+  }, [group]);
+
+  const choose = (g: string) => {
+    setGroup(g);
+    const first = TREATMENTS.find((t) => g === "all" || t.group === g);
+    if (first) setOn(first.id);
+  };
 
   return (
     <section id="services" aria-labelledby="services-h" className="bg-surface py-section">
@@ -58,9 +78,17 @@ export default function Services() {
             {TITLE}
           </h2>
           <p className="mt-4 max-w-md text-[18px] text-muted">{TEXT}</p>
-          <ul className="mt-10">
-            {TREATMENTS.map((t) => (
-              <li key={t.id}>
+          <div ref={tabs} role="group" aria-label="Show treatments" className="relative mt-8 flex flex-wrap gap-1 rounded-[999px] bg-background p-1.5 max-sm:rounded-[22px]">
+            <span aria-hidden className="absolute h-11 rounded-[999px] bg-brand transition-[left,width,top] duration-500 ease-site max-sm:hidden" style={{ left: pill.left, width: pill.width, top: pill.top }} />
+            {[{ id: "all", name: "All" }, ...GROUPS.map((g) => ({ id: g.id, name: g.name.replace(/ (dental care|dentistry|services)$/i, "") }))].map((g) => (
+              <button key={g.id} type="button" data-tab={g.id} aria-pressed={group === g.id} onClick={() => choose(g.id)} className={`relative min-h-11 rounded-[999px] px-4 text-[15px] font-semibold transition-colors duration-300 ${group === g.id ? "text-[#fafaf7] max-sm:bg-brand" : "hover:text-brand"}`}>
+                {g.name}
+              </button>
+            ))}
+          </div>
+          <ul className="mt-8">
+            {list.map((t) => (
+              <li key={t.id} className="animate-[ask-in_.5s_cubic-bezier(.22,1,.36,1)_both]">
                 <Link href={`/cards#${t.id}`} onPointerEnter={() => setOn(t.id)} onFocus={() => setOn(t.id)} className="group flex items-baseline gap-3 py-3">
                   <span className={`f-head text-[clamp(1.35rem,2.2vw,1.85rem)] leading-tight transition-colors duration-300 ${on === t.id ? "text-brand" : ""}`}>{t.name}</span>
                   <span aria-hidden="true" className="min-w-6 flex-1 translate-y-[-0.2em] border-b-2 border-dotted border-foreground/20" />

@@ -15,9 +15,9 @@
      2. FOOTER
    ================================================================== */
 
+import HalftoneWord from "@/components/fx/HalftoneWord";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { Logo } from "@/components/ui/brand/Logo";
 import { onSectionClick } from "@/components/ui/navbar/sections";
 import { FOOTER_LINKS, SITE } from "@/components/ui/site";
 import { WEEK } from "@/lib/hours";
@@ -90,9 +90,9 @@ export default function Footer() {
             </dl>
           </div>
         </div>
-        <p aria-hidden="true" className="mt-16 text-[clamp(3.4rem,12vw,12rem)] leading-[0.9]">
-          <Logo />
-        </p>
+        <div className="mt-16">
+          <HalftoneWord text="Halberg" color="var(--brand)" />
+        </div>
         <div className="flex flex-col gap-4 py-8 text-[14px] text-muted sm:flex-row sm:items-center sm:justify-between">
           <p>
             {copyright(year)}.{" "}

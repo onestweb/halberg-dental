@@ -24,6 +24,7 @@
 
 import { useRef, useState } from "react";
 import Button from "@/components/buttons/Button";
+import ScrollWords from "@/components/fx/ScrollWords";
 import { gsap, ScrollTrigger, useGsap } from "@/components/ui/motion/motion";
 
 /* ==================================================================
@@ -73,9 +74,7 @@ export default function Practice() {
             {TITLE}
           </h2>
           {BODY.map((b) => (
-            <p data-up key={b.slice(0, 16)} className="mt-6 text-[18px] leading-[1.65]">
-              {b}
-            </p>
+            <ScrollWords key={b.slice(0, 16)} text={b} className="mt-6 text-[19px] leading-[1.65]" />
           ))}
           <div data-up className="mt-10">
             <Button href="/cards">Our treatments</Button>
