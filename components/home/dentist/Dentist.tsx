@@ -6,16 +6,16 @@
    <Dentist />  id="dentist"
 
    Two nameplates, side by side, like the brass plates beside a
-   consulting-room door: the dentist on the left, Melanie at the front
-   desk on the right, each name set large in the serif under a small
+   consulting-room door: the dentist on the left, reception
+   on the right, each name set large in the serif under a small
    brass ring. As you scroll, the brass rings draw themselves and the
    names rise into place. A wide photo of the treatment room runs
    underneath. No cards: the plates sit straight on the bone ground.
    Client reference: Lazman Studio "Team: The Diptych".
 
-   TO CONFIRM: Dr Halberg's full name and qualifications, and
-   Melanie's role. Melanie is named in the practice's reviews. No
-   portraits until the practice supplies real ones.
+   TO CONFIRM: Dr Halberg's full name, qualifications and HPCSA
+   registration, and whether the team wants to be named. No portraits
+   until the practice supplies real ones.
 
    Sections in this file:
      1. CONTENT
@@ -32,10 +32,10 @@ import { SITE } from "@/components/ui/site";
    ================================================================== */
 const TITLE = "Who you'll see";
 const PEOPLE = [
-  { name: SITE.dentist.name, role: SITE.dentist.title, text: "General dentistry for adults and children, with every step explained and every cost given before we start." }, // CONFIRM
-  { name: "Melanie", role: "Front desk", text: "Books your visits, checks your medical aid and makes sure you find Suite G22. Patients mention her by name." }, // CONFIRM role
+  { name: SITE.dentist.name, role: SITE.dentist.title, text: "Dr Halberg sees patients in Suite G22. The visit starts with what brought you in, and then the examination." },
+  { name: "Reception", role: "Front desk", text: "Your first contact for appointments, changes, questions about costs and medical aid, and directions to the suite." },
 ];
-const ROOM = { src: "/photos/window.jpg", alt: "The treatment room in Suite G22", pos: "45% 50%" };
+const ROOM = { src: "/photos/window.jpg", alt: "A dental treatment room with daylight from the window", pos: "45% 50%" };
 
 /* ==================================================================
    2. SECTION

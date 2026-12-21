@@ -1,7 +1,7 @@
 "use client";
 
 /* ==================================================================
-   THE APPOINTMENT CARD (appointments page)
+   THE APPOINTMENT CARD (Home page)
    ------------------------------------------------------------------
    <AppointmentCard />  id="contact" (the assistant steps aside over
    it), with an anchor at #book for every "Book" button on the site.
@@ -12,7 +12,7 @@
    number, the day you'd like, morning or afternoon, what it's for,
    medical aid). As fields are filled, the card's "Your appointment"
    summary writes itself in brass on the forest side. Sending opens
-   WhatsApp with the card written out; Melanie replies to confirm.
+   WhatsApp with the card written out; reception replies to confirm.
    Nothing is stored or sent to a server or CRM.
    ================================================================== */
 
@@ -25,7 +25,7 @@ import { openWhatsApp } from "@/lib/wa";
 /* ==================================================================
    1. CONTENT
    ================================================================== */
-const FOR = ["Check-up", "Toothache", "Filling", "Crown", "Extraction", "Dentures", "Other"];
+const FOR = ["Check-up", "Not sure, assessment please", "Toothache", "Broken tooth", "Missing teeth", "Child's visit", "Other"];
 const WHEN = ["Morning", "Afternoon", "Either"];
 
 /* ==================================================================
@@ -52,7 +52,7 @@ export default function AppointmentCard() {
     if (!f.get("consent")) return setErr("Please tick the box so we may use your details to reply.");
     setErr("");
     openWhatsApp([
-      `Hi Melanie, I'd like an appointment at ${SITE.name}.`,
+      `Hi ${SITE.name}, I'd like to request an appointment.`,
       `Name: ${v.name.trim()}`,
       `Number: ${v.phone.trim()}`,
       `Day: ${v.day || "Any day"} (${v.when.toLowerCase()})`,
@@ -72,7 +72,7 @@ export default function AppointmentCard() {
         <h2 id="card-h" className="max-w-2xl text-[clamp(2.2rem,4.4vw,3.8rem)] font-medium leading-[1.05] tracking-[-0.02em]">
           Fill in your appointment card
         </h2>
-        <p className="mt-5 max-w-lg text-[18px] text-muted">Melanie at the front desk replies on WhatsApp to confirm the time.</p>
+        <p className="mt-5 max-w-lg text-[18px] text-muted">This is a request. Your appointment is set once reception confirms the time with you.</p>
 
         <div className="mt-12 grid overflow-hidden rounded-[3px] lg:grid-cols-[0.85fr_1.15fr]">
           <div className="flex flex-col justify-between gap-10 bg-header-background p-8 text-white sm:p-12">
@@ -82,7 +82,7 @@ export default function AppointmentCard() {
             </div>
             <dl className="grid gap-4 text-[17px]" aria-live="polite">
               <div>
-                <dt className="text-white/60">Your appointment</dt>
+                <dt className="text-white/60">Your request</dt>
                 <dd className="mt-1 text-[clamp(1.5rem,2.4vw,2rem)] font-medium leading-[1.2] text-accent">{v.day ? `${v.day}, ${v.when.toLowerCase()}` : "Day to be confirmed"}</dd>
               </div>
               <div>
@@ -101,7 +101,7 @@ export default function AppointmentCard() {
             {sent ? (
               <div role="status" className="grid h-full content-center gap-4">
                 <p className="text-[clamp(1.8rem,3vw,2.4rem)] font-medium leading-[1.15]">Your card is in WhatsApp.</p>
-                <p className="text-[18px]">Tap send and Melanie will confirm the time. If WhatsApp didn&rsquo;t open, call {SITE.phone.display}.</p>
+                <p className="text-[18px]">Tap send, and reception will reply to confirm a time. If WhatsApp didn&rsquo;t open, call {SITE.phone.display}.</p>
                 <button type="button" onClick={() => setSent(false)} className="min-h-11 justify-self-start font-semibold text-brand underline underline-offset-4">
                   Change the card
                 </button>

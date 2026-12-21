@@ -23,8 +23,8 @@
 export const SITE = {
   name: "Halberg Dental",
   short: "Halberg",
-  tagline: "Inside Mediclinic Welkom, Suite G22.",
-  description: "Halberg Dental, Suite G22, Mediclinic Welkom, Meulen Street. Established general dentistry inside the hospital: check-ups, fillings, crowns, extractions and more. Call 057 352 2410.",
+  tagline: "Located at Mediclinic Welkom, Suite G22.",
+  description: "Halberg Dental is a dental practice located at Mediclinic Welkom, Suite G22, Meulen Street. See the treatments, meet the dentist and request an appointment. Call 057 352 2410.",
   url: "https://halberg.onestweb.co.za", // CONFIRM the final domain
   verified: false, // demo: keeps search engines out until the practice approves
   street: "Suite G22, Mediclinic Welkom",
@@ -48,10 +48,10 @@ export const SITE = {
     {days: "Sat", closed: true},
     {days: "Sun", closed: true},
   ] as { days: string; open?: string; close?: string; closed?: boolean }[],
-  holidays: "Closed on public holidays. For emergencies, call and follow the message.", // CONFIRM
+  holidays: "Please call to check public holiday hours.", // CONFIRM
   dentist: {
     name: "Dr Halberg", // CONFIRM full name
-    title: "Dentist, BDS", // CONFIRM qualification
+    title: "Dentist", // CONFIRM: add the exact qualification and HPCSA registration
   },
   credit: { label: "Website by onestweb", href: "https://onestweb.co.za" },
 };
@@ -61,17 +61,20 @@ export const SITE = {
    ================================================================== */
 
 export const NAV_LINKS = [
-  { label: "Finding Suite G22", href: "/g22" },
-  { label: "Treatment cards", href: "/cards" },
-  { label: "Appointments", href: "/appointments" },
+  { label: "Home", href: "/" },
+  { label: "About Us", href: "/about" },
+  { label: "Treatments", href: "/treatments" },
 ] as const;
 
+/** The one main action, in the navbar, the phone menu and the pages. */
+export const CTA = { label: "Book Appointment", href: "/#book" } as const;
+
 export const FOOTER_LINKS: { label: string; href: string }[] = [
-  { label: "Home", href: "/" },
   ...NAV_LINKS,
-  { label: "Who you'll see", href: "/#dentist" },
-  { label: "Fill in a card", href: "/appointments#book" },
-  { label: "Consulting hours", href: "/appointments#find-us" },
+  { label: "Finding Suite G22", href: "/#practice" },
+  { label: "Hours and map", href: "/#find-us" },
+  { label: "Before your visit", href: "/#before-visit" },
+  CTA,
   { label: "Privacy", href: "/privacy" },
 ];
 

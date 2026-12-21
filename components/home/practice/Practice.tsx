@@ -32,14 +32,14 @@ import { gsap, ScrollTrigger, useGsap } from "@/components/ui/motion/motion";
    ================================================================== */
 const TITLE = "Inside Mediclinic";
 const BODY = [
-  "Halberg Dental is a general practice in Suite G22 on the ground floor of Mediclinic Welkom. Patients have come to us for years; one review mentions nearly twenty years in the same chair.", // CONFIRM
-  "Melanie at the front desk will book you in, check your medical aid and point you the right way. Parking is at the hospital.", // CONFIRM
+  "Halberg Dental is a general practice in Suite G22 on the ground floor of Mediclinic Welkom. You don't need to be a hospital patient to request an appointment.",
+  "Reception helps with appointments, questions about costs and directions to the suite. Parking is at the hospital.", // CONFIRM
 ];
 const STEPS = [
   { title: "Meulen Street entrance", text: "Park at Mediclinic Welkom and walk in at the main entrance." },
   { title: "Ground floor", text: "Stay on the ground floor and follow the signs for the G suites." },
   { title: "Down the corridor", text: "The consulting suites run along the corridor, in number order." },
-  { title: "Suite G22", text: "Halberg Dental. Melanie will be at the front desk." },
+  { title: "Suite G22", text: "Halberg Dental. Let reception know you have arrived." },
 ];
 // The route on a 400 x 300 plan
 const ROUTE = "M30 270 L30 200 L130 200 L130 120 L300 120 L300 60 L350 60";
@@ -77,7 +77,7 @@ export default function Practice() {
             <ScrollWords key={b.slice(0, 16)} text={b} className="mt-6 text-[19px] leading-[1.65]" />
           ))}
           <div data-up className="mt-10">
-            <Button href="/cards">Our treatments</Button>
+            <Button href="/treatments">See the treatments</Button>
           </div>
         </div>
 

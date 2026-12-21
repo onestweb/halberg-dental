@@ -1,7 +1,7 @@
 "use client";
 
 /* ==================================================================
-   FOLLOW THE SIGNS (g22 page)
+   FOLLOW THE SIGNS (About Us page)
    ------------------------------------------------------------------
    <Signposts />  id="signs"
 
@@ -26,14 +26,14 @@ const ARROW = { up: 0, right: 90, down: 180, left: -90 } as const;
 const SIGNS: { place: string; do: string; dir: keyof typeof ARROW; note: string }[] = [
   { place: "Mediclinic Welkom", do: "Park at the hospital", dir: "up", note: "Use the hospital parking off Meulen Street." },
   { place: "Main entrance", do: "Walk in at reception", dir: "up", note: "The main doors, facing Meulen Street." },
-  { place: "Ground floor", do: "Stay on this floor", dir: "right", note: "No lifts or stairs. Follow the signs for the G suites." },
+  { place: "Ground floor", do: "Stay on this floor", dir: "right", note: "Follow the signs for the G suites." },
   { place: "Consulting suites", do: "Count up to G22", dir: "right", note: "The suites run along the corridor in number order." },
-  { place: "Suite G22", do: "Halberg Dental", dir: "down", note: "Knock and come in. Melanie is at the front desk." },
+  { place: "Suite G22", do: "Halberg Dental", dir: "down", note: "Let reception know you have arrived." },
 ];
 const ROUTES = [
   { from: "Already in the hospital?", how: "Come down to the ground floor and ask any reception desk for the G suites." },
   { from: "Being dropped off?", how: "Ask to be dropped at the main entrance on Meulen Street, then follow the signs." },
-  { from: "Need a hand getting there?", how: "Call the practice when you arrive and Melanie will talk you in." },
+  { from: "Need a hand getting there?", how: "Call the practice when you arrive and reception will help you find the suite." },
 ];
 
 /* ==================================================================
@@ -55,7 +55,7 @@ export default function Signposts() {
         <h2 id="signs-h" className="max-w-2xl text-[clamp(2.2rem,4.4vw,3.8rem)] font-medium leading-[1.05] tracking-[-0.02em]">
           Follow the signs to the door
         </h2>
-        <p className="mt-5 max-w-lg text-[18px] text-muted">Five signs from the car park to the chair. About three minutes on foot.</p>
+        <p className="mt-5 max-w-lg text-[18px] text-muted">Five signs from the car park to Suite G22.</p>
 
         <div className="relative mt-14 lg:pl-16">
           <span aria-hidden="true" className="absolute bottom-0 left-4 top-0 hidden w-1.5 bg-surface lg:block" />

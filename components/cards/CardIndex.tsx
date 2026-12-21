@@ -1,15 +1,13 @@
 "use client";
 
 /* ==================================================================
-   THE CARD INDEX (cards page)
+   THE CARD INDEX (Treatments page)
    ------------------------------------------------------------------
    <CardIndex />  id="cards"; every card keeps its treatment's id so a
-   link like /index#fillings opens that card.
+   link like /treatments#fillings opens that card.
 
-   A practice of nearly twenty years keeps its knowledge on cards. The
-   treatments are a drawer of index cards: brass tabs across the top
-   pick the section (Everyday, Repair, Replace, Appearance, Children);
-   the cards of that section stand in a fanned stack, and the front
+   The treatments are a drawer of index cards: brass tabs across the
+   top pick the group (GROUPS in lib/content.ts); the cards of that section stand in a fanned stack, and the front
    card is readable in full. Previous and next buttons (and the arrow
    keys, or a swipe on phones) bring the next card forward with a
    flip; the cards behind peek out at the top with their titles.
@@ -20,18 +18,13 @@
 import { useEffect, useRef, useState, type KeyboardEvent, type PointerEvent } from "react";
 import Button from "@/components/buttons/Button";
 import { whatsappHref } from "@/components/ui/site";
-import { TREATMENTS, type Treatment } from "@/lib/content";
+import TreatmentFacts from "@/components/ui/treatment/TreatmentFacts";
+import { EXAM_NOTE, GROUPS, TREATMENTS, type Treatment } from "@/lib/content";
 
 /* ==================================================================
    1. CONTENT
    ================================================================== */
-const DRAWERS: { name: string; ids: string[] }[] = [
-  { name: "Everyday", ids: ["check-up", "assessment", "cleaning", "gums"] },
-  { name: "Repair", ids: ["fillings", "root-canal", "crowns"] },
-  { name: "Replace", ids: ["extractions", "dentures"] },
-  { name: "Appearance", ids: ["whitening"] },
-  { name: "Children", ids: ["children"] },
-];
+const DRAWERS = GROUPS.map((g) => ({ name: g.name, ids: TREATMENTS.filter((t) => t.group === g.id).map((t) => t.id) }));
 const BY_ID = Object.fromEntries(TREATMENTS.map((t) => [t.id, t])) as Record<string, Treatment>;
 
 /* ==================================================================
@@ -80,7 +73,7 @@ export default function CardIndex() {
         <h2 id="cards-h" className="max-w-2xl text-[clamp(2.2rem,4.4vw,3.8rem)] font-medium leading-[1.05] tracking-[-0.02em]">
           The card index
         </h2>
-        <p className="mt-5 max-w-lg text-[18px] text-muted">Pick a drawer, then flip through the cards. One treatment per card, in plain words.</p>
+        <p className="mt-5 max-w-lg text-[18px] text-muted">Pick what fits, then flip through the cards. Not sure what you need? Ask for an assessment.</p>
 
         <div role="tablist" aria-label="Drawers" className="mt-12 flex flex-wrap gap-1">
           {DRAWERS.map((x, i) => (
@@ -128,12 +121,10 @@ export default function CardIndex() {
                 </div>
                 <p className="mt-2 text-[17px] italic text-muted">{t.short}</p>
                 <p className="mt-6 max-w-2xl text-[18px]">{t.long}</p>
+                <TreatmentFacts t={t} className="mt-7 lg:grid-cols-3 lg:gap-8" />
               </div>
               <div className="flex flex-wrap items-end justify-between gap-6">
-                <p className="text-[17px]">
-                  <span className="text-muted">Time in the chair: </span>
-                  <span className="font-semibold">{t.time}</span>
-                </p>
+                <p className="max-w-sm text-[16px] text-muted">{EXAM_NOTE}</p>
                 <Button href={whatsappHref(`Hi Halberg Dental, I'd like to ask about ${t.name.toLowerCase()}.`)} external>
                   Ask about this
                 </Button>

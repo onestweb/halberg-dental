@@ -49,7 +49,7 @@ export default function FirstVisit() {
         <h2 id="visit-h" className="text-[clamp(2.4rem,4.8vw,4.4rem)] font-normal tracking-[-0.025em]">
           {TITLE}
         </h2>
-        <Button href="/appointments">Book your first visit</Button>
+        <Button href="/#book">Book your first visit</Button>
       </div>
 
       <div className="relative mt-10 h-[min(84svh,46rem)] min-h-[32rem] overflow-hidden bg-brand text-[#fafaf7]">
