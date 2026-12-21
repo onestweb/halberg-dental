@@ -1,7 +1,7 @@
 "use client";
 
 /* ==================================================================
-   PATIENT LEAFLET (appointments, cards and g22 pages)
+   PATIENT LEAFLET (Home and Treatments pages)
    ------------------------------------------------------------------
    <Leaflet id="..." title="..." items={[{ q, a }]} />
 

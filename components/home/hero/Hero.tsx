@@ -83,11 +83,11 @@ export default function Hero() {
               {PLATE}
             </p>
             <div data-up className="mt-9 flex flex-wrap items-center justify-center gap-x-8 gap-y-4">
-              <Button href="/appointments" variant="light" size="lg">
-                Book a visit
+              <Button href="/#book" variant="light" size="lg">
+                Book an Appointment
               </Button>
-              <a href={`tel:${SITE.phone.tel}`} className="py-2 text-[17px] font-medium underline decoration-accent decoration-2 underline-offset-[6px]">
-                {SITE.phone.display}
+              <a href={SITE.maps} target="_blank" rel="noopener noreferrer" className="py-2 text-[17px] font-medium underline decoration-accent decoration-2 underline-offset-[6px]">
+                Get Directions
               </a>
             </div>
           </div>

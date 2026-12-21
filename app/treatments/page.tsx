@@ -1,6 +1,5 @@
-/* Treatment cards: every treatment on an index card in drawers you
-   flip through, then the treatment questions as a leaflet.
-   Sections live in components/cards/ and appointments/. */
+/* Treatments: every treatment on an index card in drawers you flip
+   through, then the treatment questions as a leaflet. */
 
 import type { Metadata } from "next";
 import Leaflet from "@/components/appointments/Leaflet";
@@ -11,20 +10,20 @@ import { TREATMENT_FAQ } from "@/lib/content";
 
 export const metadata: Metadata = {
   title: "Treatments",
-  description: "Check-ups, cleaning, gum care, fillings, root canals, crowns, extractions, dentures, whitening and children's dentistry at Halberg Dental, Mediclinic Welkom.",
+  description: "Dental treatments explained in plain words by Halberg Dental, Mediclinic Welkom: what each one is, why it may be recommended and what to ask.",
 };
 
-export default function CardsPage() {
+export default function TreatmentsPage() {
   return (
     <>
       <PlateHero
-        title="One treatment per card"
-        text="General dentistry, kept simple. Pick a drawer and flip through: what happens, how long it takes, and a button to ask about it."
+        title="Treatments, one card at a time"
+        text="What each treatment is, why it might be recommended, what generally happens and what to ask."
         photo={{ src: "/photos/precise.jpg", alt: "A dentist working carefully on a patient's tooth", pos: "50% 35%" }}
       />
       <CardIndex />
       <Leaflet id="treatment-questions" title="About treatment" items={TREATMENT_FAQ} />
-      <BookingBand />
+      <BookingBand title="Not sure which card is yours?" text="Ask for an assessment. The dentist examines you first and then explains the options." />
     </>
   );
 }

@@ -1,7 +1,7 @@
 "use client";
 
 /* ==================================================================
-   HOURS PLAQUE + THE HOSPITAL ON THE MAP (appointments page)
+   HOURS PLAQUE + THE HOSPITAL ON THE MAP (Home page)
    ------------------------------------------------------------------
    <HoursPlaque />  id="find-us"
 
@@ -38,7 +38,7 @@ export default function HoursPlaque() {
             </span>
           ))}
           <h2 id="hours-h" className="text-[clamp(1.8rem,3vw,2.5rem)] font-medium">
-            Consulting hours
+            Opening hours
           </h2>
           <dl className="mt-8 grid gap-1">
             {WEEK.map((d, i) => (
@@ -63,7 +63,7 @@ export default function HoursPlaque() {
               <Button href={SITE.maps} external>
                 Directions to the hospital
               </Button>
-              <Button href="/g22" variant="light">
+              <Button href="/#practice" variant="light">
                 The walk to G22
               </Button>
             </div>

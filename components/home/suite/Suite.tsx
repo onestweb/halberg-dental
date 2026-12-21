@@ -1,7 +1,7 @@
 "use client";
 
 /* ==================================================================
-   02b INSIDE SUITE G22
+   WHAT A VISIT LOOKS LIKE (About Us page)
    ------------------------------------------------------------------
    <Suite />  id="suite"
 
@@ -26,15 +26,15 @@ import { gsap, useGsap } from "@/components/ui/motion/motion";
 /* ==================================================================
    1. CONTENT
    ================================================================== */
-const TITLE = "A look inside";
-const TEXT = "A quiet, careful room on the ground floor. Tap the photos to go through the pile.";
+const TITLE = "What a visit looks like";
+const TEXT = "Sample photographs, to give you an idea of a dental visit. Tap the photos to go through the pile.";
 const PRINTS = [
-  { src: "/photos/window.jpg", alt: "The treatment room with daylight from the window", cap: "Daylight in the treatment room." },
-  { src: "/photos/lamp.jpg", alt: "The dentist adjusting the operating light", cap: "The light set before anything starts." },
-  { src: "/photos/xray-screen.jpg", alt: "An X-ray shown on the screen beside the chair", cap: "X-rays on the screen, so you see them too." },
-  { src: "/photos/precise.jpg", alt: "The dentist working carefully on a tooth", cap: "Slow, steady, precise work." },
-  { src: "/photos/gloves.jpg", alt: "The dentist putting on fresh gloves", cap: "Fresh gloves for every patient." },
-  { src: "/photos/focus.jpg", alt: "The dentist concentrating during treatment", cap: "One patient at a time." },
+  { src: "/photos/window.jpg", alt: "The treatment room with daylight from the window", cap: "A treatment room." },
+  { src: "/photos/lamp.jpg", alt: "The dentist adjusting the operating light", cap: "Setting the light for the examination." },
+  { src: "/photos/xray-screen.jpg", alt: "An X-ray shown on the screen beside the chair", cap: "Looking at an X-ray together." },
+  { src: "/photos/precise.jpg", alt: "The dentist working carefully on a tooth", cap: "Treatment, step by step." },
+  { src: "/photos/gloves.jpg", alt: "The dentist putting on fresh gloves", cap: "Gloves on before the examination." },
+  { src: "/photos/focus.jpg", alt: "The dentist concentrating during treatment", cap: "A closer look." },
 ];
 const TURNS = [-4, 3, -7, 6, -2, 8];
 

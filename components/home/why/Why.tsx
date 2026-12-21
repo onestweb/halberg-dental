@@ -28,11 +28,11 @@ import { gsap, ScrollTrigger, useGsap } from "@/components/ui/motion/motion";
 /* ==================================================================
    1. CONTENT
    ================================================================== */
-const TITLE = "Why patients stay with Halberg";
+const TITLE = "What to expect at Halberg";
 const REASONS = [
-  { title: "Patients stay for years", text: "Some have been coming for nearly two decades. That says more than any promise.", bg: "/photos/xray-pair.jpg", print: "/photos/clip-1.jpg" },
-  { title: "Inside the hospital", text: "Easy parking, a familiar building, and the hospital's specialists close by when you need a referral.", bg: "/photos/window.jpg", print: "/photos/xray-screen.jpg" },
-  { title: "A careful, steady hand", text: "Every treatment explained, every cost given before we begin.", bg: "/photos/precise.jpg", print: "/photos/gloves.jpg" },
+  { title: "Clear about each step", text: "You hear what the dentist found, what the options are and what happens next. Ask anything, at any point.", bg: "/photos/xray-pair.jpg", print: "/photos/clip-1.jpg" },
+  { title: "Easy to find", text: "The practice is located at Mediclinic Welkom, on the ground floor, with parking at the hospital.", bg: "/photos/window.jpg", print: "/photos/xray-screen.jpg" },
+  { title: "Time to decide", text: "Ask what each option involves and costs. Treatment starts when you are ready to go ahead.", bg: "/photos/precise.jpg", print: "/photos/gloves.jpg" },
 ];
 // Every size (phones, tablets, desktops); reduced motion never reaches here (useGsap)
 const ALL = "(min-width: 1px)";

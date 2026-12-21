@@ -17,13 +17,13 @@
 import { useRef } from "react";
 import Button from "@/components/buttons/Button";
 import { gsap, useGsap } from "@/components/ui/motion/motion";
-import { SITE, whatsappHref } from "@/components/ui/site";
+import { CTA, SITE } from "@/components/ui/site";
 
 type Props = { title?: string; text?: string; photo?: { src: string; alt: string; pos?: string } };
 
 const STEPS = ["#e8e5da", "#b39250", "#2c6650", "#23533f"];
 
-export default function BookingBand({ title = "We'll see you in Suite G22.", text = "Call Melanie at the front desk, send a WhatsApp, or request a time on the Appointments page." }: Props) {
+export default function BookingBand({ title = "Request your appointment.", text = "Fill in the appointment card, call reception or send a WhatsApp message. The practice will confirm your time." }: Props) {
   const ref = useRef<HTMLElement | null>(null);
 
   useGsap(ref, (root) => {
@@ -47,11 +47,11 @@ export default function BookingBand({ title = "We'll see you in Suite G22.", tex
             {text}
           </p>
           <div data-up className="mt-10 flex flex-wrap justify-center gap-5">
-            <Button href={`tel:${SITE.phone.tel}`} variant="light" size="lg">
-              Call {SITE.phone.display}
+            <Button href={CTA.href} variant="light" size="lg">
+              {CTA.label}
             </Button>
-            <Button href={whatsappHref("Hi Halberg Dental, I'd like to book an appointment.")} external variant="sage" size="lg">
-              WhatsApp us
+            <Button href={`tel:${SITE.phone.tel}`} variant="sage" size="lg">
+              Call {SITE.phone.display}
             </Button>
           </div>
         </div>
