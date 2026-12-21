@@ -7,6 +7,7 @@ import CardIndex from "@/components/cards/CardIndex";
 import BookingBand from "@/components/home/booking/BookingBand";
 import PlateHero from "@/components/inner/PlateHero";
 import { TREATMENT_FAQ } from "@/lib/content";
+import BeforeAfter from "@/components/samples/BeforeAfter";
 
 export const metadata: Metadata = {
   title: "Treatments",
@@ -22,6 +23,7 @@ export default function TreatmentsPage() {
         photo={{ src: "/photos/precise.jpg", alt: "A dentist working carefully on a patient's tooth", pos: "50% 35%" }}
       />
       <CardIndex />
+      <BeforeAfter start={2} />
       <Leaflet id="treatment-questions" title="About treatment" items={TREATMENT_FAQ} />
       <BookingBand title="Not sure which card is yours?" text="Ask for an assessment. The dentist examines you first and then explains the options." />
     </>

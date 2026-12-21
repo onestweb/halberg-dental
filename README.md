@@ -1,7 +1,6 @@
 # Halberg Dental (demo site)
 
 Concept website for Halberg Dental, Suite G22, Mediclinic Welkom, Meulen Street. Built by onestweb for a pitch.
-A small banner on every page says it is a demo with sample details.
 
 Next.js (App Router, static export), Tailwind 4, GSAP and Lenis.
 
@@ -15,9 +14,9 @@ There is no backend: the request form and the assistant hand off to WhatsApp.
 
 ## Pages
 
-- `/` Home: Hero, Practice, Services, Why, FirstVisit, AppointmentCard, HoursPlaque, Leaflet, Leaflet, BookingBand
-- `/about` About Us: PlateHero, Approach, Dentist, Suite, Signposts, BookingBand
-- `/treatments` Treatments: PlateHero, CardIndex, Leaflet, BookingBand
+- `/` Home: Hero, Practice, Services, BeforeAfter, Why, FirstVisit, Reviews, AppointmentCard, HoursPlaque, Leaflet, Leaflet, BookingBand
+- `/about` About Us: PlateHero, Approach, Dentist, Team, Suite, Signposts, BookingBand
+- `/treatments` Treatments: PlateHero, CardIndex, BeforeAfter, Leaflet, BookingBand
 - `/privacy` Privacy notice for the form and the assistant
 
 "Book Appointment" is a button, not a page. It opens the request form at `/#book`.
@@ -26,7 +25,7 @@ There is no backend: the request form and the assistant hand off to WhatsApp.
 
 - `components/ui/site.ts`: name, address, phone, hours, menu and footer links
 - `lib/content.ts`: treatments, visit steps and questions
-- `components/ui/demo/DemoBar.tsx`: the demo banner
+- `lib/samples.ts`: sample reviews, team and before-and-after entries (sections in `components/samples/`)
 
 ## Confirm before launch (search the code for `CONFIRM`)
 
@@ -35,11 +34,19 @@ There is no backend: the request form and the assistant hand off to WhatsApp.
 - Dentist's full name, qualifications, HPCSA registration and a real portrait
 - Which treatments are offered, medical aids and ways to pay
 - Real photos (the current ones are stock photos)
+- Real reviews, team members and before-and-after photos, each with written permission, in place of
+  the samples in `lib/samples.ts` and `public/samples`. Then remove the "Sample" words beside them.
 - Final domain, then set `verified` to true in `site.ts` to allow search engines
-- Remove the demo banner
 
 ## Content rules
 
-Don't add reviews, prices, qualifications, treatment times or promises (pain-free, best,
+The reviews, team profiles and before-and-after pictures are samples made for the pitch, and each one
+says so. Keep that mark until the real ones are in.
+Don't add prices, qualifications, treatment times or promises (pain-free, best,
 affordable, same-day, no waiting, all medical aids) unless the practice has confirmed them.
 Appointments are requests until reception confirms a time.
+
+## Sample pictures
+
+The portraits in `public/samples` are free Pexels stock photos (8460157, 5234473, 17221169). The before-and-after
+pictures there are drawn illustrations, not photos of patients.
