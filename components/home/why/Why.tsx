@@ -5,13 +5,14 @@
    ------------------------------------------------------------------
    <Why />  id="why"
 
-   Picture in picture. On wide screens the section pins: a photo fills
+   Picture in picture. On every screen size the section pins: a photo fills
    the whole screen behind, softly darkened, and a smaller photo sits
    in the centre like a framed print, with the reason set under it.
    As you scroll, both pictures change together with a clipping wipe
    (the background from the bottom, the print from the top), so each
-   reason gets the whole stage. On phones the reasons are full-width
-   photos with their words, one under the other.
+   reason gets the whole stage. This runs on phones and tablets too;
+   only under reduced motion are the reasons full-width photos with
+   their words, one under the other.
    Client reference: kopp portfolio "Picture in picture" (both the
    background and the smaller image transition with a clipping effect).
 
@@ -21,7 +22,7 @@
    ================================================================== */
 
 import Image from "next/image";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { gsap, ScrollTrigger, useGsap } from "@/components/ui/motion/motion";
 
 /* ==================================================================
@@ -33,7 +34,8 @@ const REASONS = [
   { title: "Inside the hospital", text: "Easy parking, a familiar building, and the hospital's specialists close by when you need a referral.", bg: "/photos/window.jpg", print: "/photos/xray-screen.jpg" },
   { title: "A careful, steady hand", text: "Every treatment explained, every cost given before we begin.", bg: "/photos/precise.jpg", print: "/photos/gloves.jpg" },
 ];
-const DESKTOP = "(min-width: 1024px) and (min-height: 680px)";
+// Every size (phones, tablets, desktops); reduced motion never reaches here (useGsap)
+const ALL = "(min-width: 1px)";
 
 /* ==================================================================
    2. SECTION
@@ -41,11 +43,17 @@ const DESKTOP = "(min-width: 1024px) and (min-height: 680px)";
 export default function Why() {
   const ref = useRef<HTMLElement | null>(null);
   const [active, setActive] = useState(0);
-  const [pinned, setPinned] = useState(false);
+  // Full screen from the first paint, so the page doesn't change height (and jump) when the pin starts.
+  const [pinned, setPinned] = useState(true);
+  useEffect(() => {
+    if (!matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const f = requestAnimationFrame(() => setPinned(false)); // reduced motion: the plain list
+    return () => cancelAnimationFrame(f);
+  }, []);
 
   useGsap(ref, (root) => {
     const mm = gsap.matchMedia();
-    mm.add(DESKTOP, () => {
+    mm.add(ALL, () => {
       setPinned(true);
       let st: ScrollTrigger | undefined;
       const raf = requestAnimationFrame(() =>
@@ -95,23 +103,23 @@ export default function Why() {
             <div className="absolute inset-0 bg-[rgba(26,61,47,.74)]" />
           </div>
         ))}
-        <h2 id="why-h" className="absolute left-[var(--gutter)] top-28 z-20 text-[16px] font-semibold tracking-[0.04em] text-accent">
+        <h2 id="why-h" className="absolute left-[var(--gutter)] top-24 z-20 text-[16px] sm:top-28 font-semibold tracking-[0.04em] text-accent">
           {TITLE}
         </h2>
         <div className="absolute inset-0 z-20 grid place-items-center text-center">
           <div>
-            <div className="relative mx-auto aspect-[4/5] w-[min(26vw,20rem)] overflow-hidden">
+            <div className="relative mx-auto aspect-[4/5] w-[min(58vw,34svh,20rem)] sm:w-[min(40vw,36svh,20rem)] lg:w-[min(26vw,20rem)] overflow-hidden">
               {REASONS.map((r, i) => (
                 <div key={r.print} className="absolute inset-0 transition-[clip-path] duration-[1200ms] ease-[cubic-bezier(.76,0,.24,1)]" style={{ clipPath: i <= active ? "inset(0% 0% 0% 0%)" : "inset(0% 0% 100% 0%)", zIndex: i }}>
                   <Image src={r.print} alt="" fill sizes="20rem" className="object-cover" />
                 </div>
               ))}
             </div>
-            <div className="mt-8 grid">
+            <div className="mt-6 grid px-[var(--gutter)] sm:mt-8">
               {REASONS.map((r, i) => (
                 <div key={r.title} className={`col-start-1 row-start-1 transition-[opacity,filter,transform] duration-700 ease-site ${i === active ? "opacity-100 blur-0" : "pointer-events-none translate-y-3 opacity-0 blur-sm"}`} aria-hidden={i !== active}>
-                  <h3 className="text-[clamp(2.4rem,4.4vw,4rem)] font-normal italic leading-[1] tracking-[-0.02em]">{r.title}</h3>
-                  <p className="mx-auto mt-4 max-w-md text-[18px] text-[#fafaf7]/85">{r.text}</p>
+                  <h3 className="text-[clamp(2rem,4.4vw,4rem)] font-normal italic leading-[1] tracking-[-0.02em]">{r.title}</h3>
+                  <p className="mx-auto mt-3 max-w-md text-[17px] text-[#fafaf7]/85 sm:mt-4 sm:text-[18px]">{r.text}</p>
                 </div>
               ))}
             </div>
