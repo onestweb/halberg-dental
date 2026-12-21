@@ -16,6 +16,8 @@ import Services from "@/components/home/services/Services";
 import Why from "@/components/home/why/Why";
 import { SITE } from "@/components/ui/site";
 import { HOME_FAQ } from "@/lib/content";
+import BeforeAfter from "@/components/samples/BeforeAfter";
+import Reviews from "@/components/samples/Reviews";
 
 const BEFORE_VISIT = [
   { q: "Where do I go?", a: `${SITE.addressLine}. ${SITE.landmark}.` },
@@ -30,8 +32,10 @@ export default function Home() {
       <Hero />
       <Practice />
       <Services />
+      <BeforeAfter />
       <Why />
       <FirstVisit />
+      <Reviews />
       <AppointmentCard />
       <HoursPlaque />
       <Leaflet id="before-visit" title="Before your visit" items={BEFORE_VISIT} />
