@@ -7,12 +7,14 @@
 
    One wide picture with the four treatments listed beside it like a
    directory board. Pick a line and the picture changes; drag the
-   picture to compare. Drawn illustrations, not patients
+   picture to compare. Real cases from
+   published dental articles, not patients of this practice
    (lib/samples.ts).
    ================================================================== */
 
 import { useState } from "react";
 import Compare from "@/components/ui/compare/Compare";
+import Credit from "@/components/ui/compare/Credit";
 import { CASES } from "@/lib/samples";
 
 export default function BeforeAfter({ start = 0 }: { start?: number }) {
@@ -21,7 +23,7 @@ export default function BeforeAfter({ start = 0 }: { start?: number }) {
   return (
     <section id="before-after" aria-labelledby="ba-h" className="bg-surface py-section">
       <div className="wrap grid gap-10 lg:grid-cols-[1.7fr_1fr] lg:items-center lg:gap-14">
-        <Compare key={CASES[on].id} item={CASES[on]} reveal="wipe" className="max-lg:order-last aspect-[4/3] sm:aspect-[13/7]" />
+        <Compare key={CASES[on].id} item={CASES[on]} className="max-lg:order-last aspect-[4/3] sm:aspect-[13/7]" />
         <div>
           <h2 id="ba-h" className="text-[clamp(2.4rem,4vw,3.8rem)] leading-[1.02] tracking-[-0.025em] text-brand">
             Before and after
@@ -37,7 +39,7 @@ export default function BeforeAfter({ start = 0 }: { start?: number }) {
             ))}
           </ul>
           <p className="mt-6 min-h-[5rem] text-[17px] leading-[1.55]">{CASES[on].text}</p>
-          <p className="mt-2 text-[14px] text-muted">Sample illustration, not a patient.</p>
+          <Credit item={CASES[on]} className="mt-2 text-muted" />
         </div>
       </div>
     </section>
